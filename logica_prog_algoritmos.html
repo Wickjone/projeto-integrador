@@ -1,0 +1,735 @@
+﻿<!DOCTYPE HTML>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8" />
+<title>Projeto Integrador</title>
+<link rel="stylesheet" type="text/css"
+href="styles.css" /> 
+
+</head>
+<body text="#f8fafc" >
+<font face="verdana" size="2">
+	
+
+
+<a id="topo"></a></br>
+<a href="#meio" style="color: #f8fafc;">Ir ao meio</a></br>
+<a href="#Fim" style="color: #f8fafc;">Ir ao Fim</a>
+<h1 style="font-family:arial;color:#f8fafc" align="center">Lógica de Programação e Algoritmos</h1>
+</br>
+<pre style="font-family:verdana;font-size:12px;" align="left">
+<b>ESTRUTURAS SEQUENCIAIS:</b>
+
+1) Faça um algoritmo que receba duas notas, calcule e mostre a média de um aluno.                                  																																																					
+
+	  algoritmo {
+		inteiro n1,n2;
+		real media;
+	
+		escreva ("Digite a primeira nota:");
+		leia (n1);
+		escreva ("Digite a segunda nota:");
+		leia (n2); 
+	
+		media = (n1+n2)/2;
+	
+		escreva ("A media das notas: ",media);
+	} 	
+
+
+2) Faça um algoritmo que recebeda do usuário três notas de um aluno. Calcule e mostre a MP dessas 
+   notas, considerando os pesos 2, 3 e 5: 
+
+	algoritmo {
+		inteiro n1,n2,n3;
+		real mp;
+	
+		escreva ("Digite a primeira nota:");
+		leia (n1);
+		escreva ("Digite a segunda nota:");
+		leia (n2);
+		escreva ("Digite a terceira nota:");
+		leia (n3);
+	
+		mp = (n1 * 2 + n2 * 3 + n3 * 5) / (2+3+5);
+	
+		escreva ("A media ponderada das notas: ",mp);
+	}
+
+	 
+3) Sabe-se que para iluminar de maneira correta os cômodos de um casa, para cada m/2 deve-se usar
+   18w de potência. Faça um programa que receba as duas dimensões de um cômodo (em metros),
+   calcule e mostre a sua área (em m/2) e a potencia de ilumicação que deverá ser utilizada.
+  
+	algoritmo {
+		real mquad,pot,dim_1,dim_2,area;
+	 
+		escreva ("Digite a primeira dimensão: ");
+		leia (dim_1);
+		escreva ("Digite a segunda dimensão: ");
+		leia (dim_2);
+	 
+		area = dim_1*dim_2;
+		pot = area*18;
+	 
+		escreva ("A area do comodo: ",area);
+		escreva ("A potencia de iluminaçao: ",pot);
+	} 	 
+
+	 
+4) Faça um algoritimo que receba 2 números, calcule e mostre a subtração do primeiro pelo segundo.
+  
+	algoritmo {
+		int n1,n2,sub;
+	 
+		escreva ("Digite o primeiro numero: ");
+		leia (n1);
+		escreva ("Digite o segundo numero: ");
+		leia (n2);
+	 
+		sub = n1 - n2:
+	 
+		escreva ("O resultado da subtraçao: ",sub);
+	}	 
+
+	 
+5) O custo ao consumidor de um carro novo é a soma do preço de fábrica com o percentual de lucro do 
+   distribuidor e dos impostos aplicados ao preço de fábrica. Faça um programa que receba o preço de
+   fábrica de um veículo, o percentual de lucro do distribuidor e o percentual de impostos, calcule
+   e mostre: 
+	   
+	     a) o valor correspondente ao lucro do distribuidor;
+	     b) o vaor correspondente aos impostos;
+	     c) o preço final do veículo;
+  
+	algoritmo {
+		real p_fab,perc_d,perc_i,vlr_d,vlr_i,p_final;
+  
+		escreva ("Insira o valor do preço de fábrica: ");
+		leia (p_fab);
+		escreva ("Insira o percentual do distribuidor: ");
+		leia (perc_d);
+		escreva ("Insira o percentual do imposto: ");
+		leia (perc_i);
+     
+		vlr_d = p_fab * perc_d / 100;
+		vlr_i = p_fab * perc_i / 100;
+		p_final = p_fab + vlr_d + vlr_i;
+  
+		escreva ("O valor do distribuidor: ",vlr_d);
+		escreva ("O valor dos impostos: ",vlr_i);
+		escreva ("O preço final: ",p_final);
+	}	 
+
+	 
+<b>ESTRUTURAS CONDICIONAIS</b>
+
+1) Faça um programa que receba o salário de um funcionário e, usando a tabela a seguir, calcule e mostre
+	o valor do aumento e o novo salário.
+		
+		  <b>Salário</b>                         <b>Perc. aumento</b>
+		até 300,00                                15%
+		300 a 600,00                            10%
+		600 a 900,00                              5%
+		acima de 900,00                        0
+
+		algoritmo {
+			real sal,novo_sal,aumento;
+	 
+			escreva ("Digite o valor do salario: ");
+			leia (sal);
+			se(sal<=300) {
+				novo_sal = sal * 15 / 100;
+				aumento = novo_sal + sal;
+				escreva ("O valor do aumento: ",aumento);
+				escreva ("O valor do novo salario: ",novo_sal);
+			} senao {
+				 se(sal>300 e sal<=600) {
+					 novo_sal = sal * 10 / 100;
+					 aumento = novo_sal + sal;
+					 escreva ("O valor do aumento: ",aumento);
+					 escreva ("O valor do novo salario: ",novo_sal);
+			         } senao {
+				
+                                          se(sal>600 e sal<=900) {
+					          novo_sal = sal * 5 / 100;
+						  aumento = novo_sal +sal;
+						  escreva ("O valor do aumento: ",aumento);
+						  escreva ("O valor do novo salario: ",novo_sal);
+				          }
+			        }
+	               }	   
+            						
+		}
+			
+2) Faça um programa que receba o preço de um produto. Calcule e mostre de acordo com as tabela a
+   seguir, o novo preço e a classificação:
+					
+				<b>	Percentual  de  Aumento  (Tabela 1)</b>
+					   Preço				Percentual
+					   até 50,00				5%
+					   entre 50 e 100,00		10%
+					   acima de 100,00		15%
+			
+						  <b>C L A S S I F I C A Ç Õ E S</b>
+				<u>Novo Preço</u>						  <u>Classificação</u>
+				Até 80,00							Barato
+				entre 80 e 120,00(inclusive)			Normal
+				entre 120 e 200,00(inclusive)			Caro
+				Marior que 200,00					Muito caro
+  
+		algoritmo {
+			real preco,npreco;
+		
+			escreva ("Digite o preço do produto: ");
+			leia (preco);
+			se(preco<=50) {
+				npreco = preco * 0.05 + preco;
+			}senao{
+				se(preco>50 e preco<=100) {
+					npreco = preco * 0.10 + preco;
+				}senao {
+					se(preco>100) {
+						npreco = preco * 0.15 + preco;
+					}
+				}
+			} 
+			se(npreco<=80) {
+				escreva ("Produto barato ",npreco);
+			}senao {
+				se(npreco>80 e npreco<=120) {
+					escreva ("Produto normal ",npreco);
+				}senao {
+					se(npreco>120 e npreco<=200) {
+						escreva ("Produto caro ",npreco);
+					}senao{
+						escreva ("Produto muito caro! ",npreco);
+					}
+				}
+			}
+		} 				
+
+		  
+3) Uma agência bancária possui dois tipos de investimentos, conforme o quadro a seguir. Faça um progra-
+   ma que receba o tipo de investimento e que calcule e mostre o valor corrigido de acordo com o tipo 
+   de investimento.
+		
+	     algoritmo {
+			 inteiro tipo;
+			 real valor,vcor; //vcor=valor corrigido
+			 
+			 escreva ("Digite o tiupo de rendimento: ");
+			 escreva ("1 - Poupança");
+			 escreva ("2 - Fundo de Renda Fixa");
+			 leia (tipo)
+			 se(tipo!=1 e tipo!=2) {
+				escreva ("Tipo inválido!");
+			 }senao {
+				escreva ("Digite o valor do investimento: ");
+				leia (valor);
+				se(valor<=0) {
+					escreva ("Valor inválido. Programa encerrado!");
+				}senao {
+					se(tipo==1) {
+						vcor = valor + valor *3 / 100;
+						escreva ("Poupança. Valor corrigido: ",vcor);
+					}senao {
+						vcor = valor + valor * 4 / 100;
+						escreva ("Fundo de Renda Fixa. Valor corrigido: ",vcor);
+					}
+				}
+			 }
+		} 	 
+
+		 
+4) Faça um programa que receba o preço de um produto e o seu código de origem e mostre a sua proce-
+   dência. A procedência odebece a tabela a seguir:
+				
+				<b>CÓDIGO ORIGEM</b>			<b>PROCEDÊNCIA</b>
+						1                                     SUL
+						2                                    NORTE
+						3                                    LESTE
+						4                                    OESTE
+					  5 OU 6                             NORTESTE
+					7, 8, OU 9                           SUDESTE
+					 10 A 20                         CENTRO-OESTE
+					 21 A 30                             NORDESTE
+		
+		algoritmo {
+			real pprod;
+			inteiro cod;
+			
+			escreva ("Digite o preço do produto: ");
+			leia (pprod);
+			escreva ("Digite o codigo: ");
+			leia (cod);
+			se(cod==1) {
+				escreva ("Procedencia Sul");
+			}senao {
+				se(cod==2) {
+					escreva ("Procedencia Norte");
+				}senao {
+					se(cod==3) {
+						escreva ("procedencia Leste");
+					}senao {
+						se(cod==4) {
+							escreva ("Procedencia Oeste")
+						}senao {
+							se(cod==5 ou cod==6) {
+								escreva ("Procedencia Nordeste");
+							}senao {
+								se(cod==7 ou cod==8 ou cod==9){
+									escreva ("Procedencia Sudeste");
+								}senao {
+									se(cod==10 e cod<=20){
+										escreva ("Procedencia Centro-Oeste");
+									}senao {
+										se(cod>20 e cod<=30) {
+											escreva ("Procedencia Nordeste");
+										}
+									}
+								}
+							}
+						}
+					}
+				}
+			}
+	        } 
+									
+					  
+				        
+			
+5)  Faça um programa que receba 2 números e execute uma das operações listadas a seguir de acordo
+	com a escolha do usuário. Se for digitada uma opção inválida, mostrar mensagem de erro e ter-
+	minar o programa.
+		 
+					1 - Média entre 2 números
+					2 - Diferença do maior pelo menor
+					3 - Produto entre os dois números
+					
+		algoritmo {
+			real m;
+			inteiro n1,n2,op,dif,prod;
+			
+			escreva ("Opcao 1 - Media");
+			escreva ("Opcão 2 - Diferenca");
+			escreva ("Opcao 3 - Produto");
+			escreva ("Escolha sua opcao: ");
+			leia (op);
+			se(op!=1 e op!=2 e op!=3) {
+				escreva ("Opcao Inválida. Programa encerrado!");
+			}senao {
+				se(op==1) {
+					m =n1 + n2 / 2;
+					escreva ("A media : ",m);
+				}senao {
+					se(op==2) {
+						dif = n1 - n2;
+						escreva ("A diferenca: ",dif);
+					}senao {
+						se(op==3) {
+							prod = n1 * n2;
+							escreva ("O produto: ",prod);
+						}
+					}
+				}
+			}
+		}
+						
+					
+		
+
+<a href>
+<a href="#topo" style="color: #f8fafc;">Voltar ao topo</a>
+<a id="meio" style="color: #f8fafc;"></a>
+<a href="#Fim" style="color: #f8fafc;">Ir ao Fim</a>
+
+<b>ESTRUTURAS DE REPETIÇÃO</b>
+	
+1) Faça um programa que imprima todos os números do intervalo de 1 a 100.
+	
+		algoritmo {
+			inteiro i;
+			
+			para(i=1;i<=100;i++) {
+				se(i%2==1) {
+					escreva (i);
+
+				}
+			}
+		}
+
+ 2) Escreva um algoritmo que receba oito numeros e imprima o logaritmo de cada um deles na base 10.
+	
+	algoritmo {
+		inteiro i,num;
+		
+		para(i=1;i<=8;i++) {
+			escreva ("Digite o ",i,". numero: ");
+			leia (num);
+			
+			escreva ("O logaritmo de ",i,"eh: ",Math.log10(num));
+		}
+	 }
+	
+
+3) Criar um algoritmo que leia dez números inteiros e imprima o maior e o menor da lista.
+	
+	algoritmo {
+		inteiro i,maiornum,menornum,num;
+		
+		para(i=1;i<=10;i++) {
+			escreva ("Digite o ",i,". numero: ");
+			leia (num);
+			se(i==1) {
+				maiornum = num;
+				menornum = num;
+			}senao {
+				se(num>maiornum) {
+					maiornum = num;
+				}senao {
+					se(num < menornum);
+						menornum = num;
+					}
+				}
+			}
+		}
+		escreva ("O maior numero: ",maiornum);
+		escreva ("O menor numero: ",menornum);
+	 }
+
+4) Criar um algoritmo que leia os limites: inferior e superior de um intervalo e imprima todos os números
+   pares no intervalo aberto e seu somatório. Suponha que os dados digitados são para um intervalo cres-
+   cente, ou seja, o primeiro valor é menor que o segundo.
+	
+	algoritmo {
+		inteiro li,ls,i,soma;
+		
+		faca {
+			escreva ("Digite o limite superior: ");
+			leia (ls);
+			escrevas ("Digite o limite inferior: ");
+			leia (li);
+			se(ls < li) {
+				escreva ("Limite inválido. Digite limite superior maior que ",li);
+			}
+		}enquanto(ls < li);
+		soma = 0;
+		para(i=li + 1;i < ls;i++) {
+			se(i%2==0) {
+				escreva (i);
+				soma = soma + i;
+			}
+		}
+		escreva("A soma dos numeros pares de ",li,"ate",ls,"eh: ",soma);
+	}
+
+	 
+5) Escreva um algoritmo que leia um conjunto indeterminado de idades. Calcule e escreva a média
+   aritmética entre as idades.
+	
+	algoritmo {
+		inteiro idade,soma=0,cont=0;
+		real media;
+		
+		faca {
+			faca {
+				escreva ("Digite a idade -1 para encerrar");
+				leia (idade);
+				se(idade==-1) {
+					escreva ("O programa sera encerrado");
+				}senao {
+					se(idade < 0 ou idade > 120) {
+						escreva ("Idade invalida!);
+					}
+				}
+			}enquanto(idade < -1 ou idade > 120);
+				se(idade != -1) {
+				soma = soma + iadade;
+				cont = cont + 1;
+		}enquanto(idade != -1);
+			se(cont > 0) {
+				media = soma/cont;
+				escreva ("A media eh: ",media);
+			}
+	}
+			
+	
+<b>VETORES</b>	
+	
+
+1) Faça um programa que leia 5 idades. Calcular a soma, a média e quantas idades são maiores que
+   a média.
+
+	algoritmo {
+		inteiro idade[ 5 ],cont,soma=0,qtd=0;
+		real media;
+		
+		para(cont=0;cont<5; cont=cont+1) {
+			escreva ("Digite a ",(cont+1),"ª "idade: ");
+			leia (idade[ cont ]);
+			soma = soma + idade[cont];
+		}
+		media = soma/cont;
+		para((cont=0;cont<5;cont=cont+1) {
+			se (idade[ cont ] > media) {
+				qtd = qtd + 1;
+			}
+		}
+		escreva ("A quantidade de idades maiores que a média é: ",qtd);
+	}
+	
+	
+2) Faça um programa que leia 2 vetores de 5 elementos cada. Calcule e escreva o vetor resultante da soma
+   entre os elementos dos dois vetores:
+	
+	algoritmo {
+		inteiro v1[ 5 ],v2[ 5 ],v3[ 5 ]cont;
+
+		para(cont=0;cont<5;cont=cont+1) {
+			escreva ("Digite o ",(cont+1),"º número do primeiro vetor: ");
+			leia (v1[cont]);
+			escreva ("Digite o ",(cont+1)"º número do segundo vetor: ");
+			leia (v2[cont]);
+			v3[ cont ] = v1[ cont ] + v2[ cont ];
+		}
+		para(cont=0;cont<5;cont=cont+1) {
+			escreva ("v3[",cont,"]: ",v3[ cont ]);
+		}
+	}
+	
+	
+3) Faça um programa que leia para 5 pessoas, o nome, a idade e o sexo. Armazene estes dados em três 
+   vetores respectivamente. Calcule e escreva:
+		1 - O percentual de homens;
+		2 - A média das idades das mulheres;
+		3 - O sexo da pessoa mais velha;
+		4 - O nome da pessoa mais nova;
+		5 - Emita um relatório com os dados das cinco pessoas.
+		
+	algoritmo {
+		literal nome[ 5 ],nomemenorid;
+		inteiro idade[ 5 ],cont,qth=0,sm=0,qtm=0,maiorid=0,menorid=0;
+		caracter sexo[ 5 ],sexomaiorid;
+		real perch,mediam;
+		
+		para (cont=0:cont<5:cont++) {
+		escreva ("Digite o nome",(cont+1),"ª pessoa: ");
+		leia (nome[ cont ]);
+			faça {
+				escreva ("Digite a idade da ",(cont+1),"ª pessoa: ");
+				leia (idade[ cont ]);
+			}enquanto(idade[ cont ] < 0 ou idade[ cont ] > 120);
+			faça {
+				escreva ("Digite o sexo da ",(cont+1),"ª pessoa: ");
+				leia (sexo[ cont ]);
+			}enquanto (sexo != 'F' e sexo[cont] != 'M');
+			se (sexo[ cont ] = = 'M'){
+				qth = qth + 1;
+			} senao {
+				sm = sm + idade[ cont ];
+				qtm = qtm + 1;
+				}
+			se (cont = = 0) {
+				maiorid = idade[cont];
+				sexomaiorid = sexo{cont];
+			} senao {
+				se (idade[ cont ] > maiorid) {
+					maiorid = idade[cont];
+					sexomaiorid = sexo[ cont ];
+				}
+			}
+			se (cont = = 0) {
+				menorid = idade[cont];
+				nomemenorid = nome[ cont ];
+			} senao {
+				se (idade[ cont ] < menorid) {
+					menorid = idade[cont];
+					nomemenorid = nome[ cont ];
+				}
+			}
+		}//fimpara
+		perch = qth/5*100;
+		escreva ("O percentuial de homens: ",perch);
+		mediam = sm / qtm;
+		escreva ("A média das idades das mulheres: ",mediam);
+		escreva ("O sexo da pessoa mais velha: ",sexomaiorid);
+		escreva ("O nome da pessoa mais nova: ",nomemenorid);
+		
+		escreva ("Os dados fornecidos pelo usuário: ");
+		para (cont=0;cont<5;cont++) {
+			escreva (nome[ cont ],"-",idade[ cont ],"-",sexo[ cont ]);
+		}
+	}//fimalgoritmo	
+	
+	
+4) Faça um programa que leia 10 números inteiros e positivos e armazene em um vetor. Calcule e mostre o
+   maior e o menor número.
+		
+	algoritmo {
+		inteiro i,maior=0,menor=9999;
+		inteiro num[ 10 ];
+		
+		para (i=0;i<10;i++) {
+			escreva ("Digite o ",(i+1),"º número:");
+			leia (num[ i ]);
+			se (num[i] > maior) {
+				maior = num[i];
+			}
+			se (num[ i ] < menor) {
+				menor = num[i];
+			}
+		}
+		para (i=0;i<10;i++) {
+			escreva ("O maior número é: ",maior," e o menor número é: ",menor);
+		}
+	}
+	
+	
+5) Faça um programa que leia a idade de 20 pessoas e armazene em um vetor. Calcule e escreva quantas 
+   idades são maiores que 18.
+		
+	algoritmo {
+		inteiro idade[ 20 ],maior18,i;
+		para (i=0;i<20;i++) {
+			escreva ("Digite a ",(i+1),"ª idade: ");
+			leia (idade[ i ]);
+			se (idade[i] > 18) {
+				maior18 = idade[ i ];
+			}
+		}
+		para (i=0;i<20;i++) {
+			escreva ("As idades maiores que 18 são: ",maior18)
+		}
+	}
+	
+	
+<b>MATRIZES</b>
+	
+	
+	
+1) Faça um programa que leia 9 numeros positivos e armazene em uma matriz (3x3), calcule e mostre
+   o maior deles.
+   
+   algoritmo {
+		inteiro mat[ 3 ][ 3 ];
+		inteito l,c,maior=0;
+		para (l=0;l<3;l++){
+			para (c=0;c<3;c++){
+				escreva ("Digite valor para matriz");
+				leia (mat[ l ][ c ]);
+				se(mat[ l ][ c ] > maior){
+					maior = mat[ l ][ c ];
+				}
+			}
+		}
+		escreva ("O maior é: ",maior);
+   }
+ 
+ 
+2) Faça um programa que leia 9 numeros positivos e armazene em uma matriz (4x3), calcule e mostre
+   o menor deles.
+   
+   algoritmo {
+		inteiro mat[ 3 ][ 3 ];
+		inteito l,c,menor=9999;
+		para (l=0;l<3;l++){
+			para (c=0;c<3;c++){
+				escreva ("Digite valor para matriz");
+				leia (mat[ l ][ c ]);
+				se(mat[l][c] < menor){
+					menor = mat[ l ][ c ];
+				}
+			}
+		}
+		escreva ("O menor é: ",menor);
+   } 
+
+
+3) Faça um programa que leia 9 números inteiros positivos e imprima na tela esses números.
+   
+   algoritmo {
+	inteiro mat [ 3 ][ 3 ],i,j;
+        para (i=0;i<3;i++){
+            para (j=0;j<3;j++){
+			escreva ("Digite valor para matriz");
+			leia (mat[ i ][ j ]);
+	    }
+        }
+        para (i=0;i<3;i++){
+            para (j=0;j<3;j++){
+                escreva ("Os valores são:",mat[ i ][ j ]);
+            }
+        }
+   }
+  
+
+
+4)Faça um algoritmo que leia o salário de 15 funcionários e armazene em uma matriz (3x5),
+  lembrando que não existe salário negativo. Depois calcule e escreva a média salarial e
+  quantos funcionários têm o salário maior que a média salarial.
+  
+  algoritmo {
+	real mat[ 3 ][ 5 ];
+        real mat[ 3 ][ 5 ];
+        real media,soma=0;
+        inteiro i,j,qtd = 0;
+        para (i=0;i<3;i++){
+            para (j=0;j<5;j++){
+                faça {
+                   escreva ("Digite o salário");
+				   leia (sal[ i ][ j ]);
+                   se (sal[ i ][ j ] <=0){
+                       escreva ("Salário Inválido. Digite Novamente!");
+                   }
+                }enquanto (sal[ i ][ j ] <=0);
+                se (sal[ i ][ j ] >0){
+                    soma=soma+sal[ i ][ j ];
+                }
+            }
+        }
+        media = soma/15;
+        para (i=0;i<3;i++){
+            para (j=0;j<5;j++){
+                se (sal[ i ][ j ] > media){
+                    qtd=qtd+1;
+                }
+            }
+        }
+        para (i=0;i<3;i++){
+            para (j=0;j<5;j++){
+                escreva ("A média é: ",media," A quantidade de Salários acima da média é: ",qtd);
+            }
+        }
+   }
+
+	
+
+5) Faça um programa que preencha uma matriz (3X4) com números inteiros e positivos.
+
+   algoritmo {
+		inteiro matriz[ 3 ][ 4 ];
+		inteiro i,j;
+		para (i=0;i<3;i++) {
+			para (j=0;j<4;j++) {
+				faça {
+					escreva ("Digite valor para matriz");
+					leia (matriz[ i ][ j ]);
+					se (matriz[ i ][ j ] <=0){
+						escreva ("Impossível! Digite número maior que ZERO");
+					}
+				} enquanto (matriz[ i ][ j ] <=0);
+			}
+		}
+		para (i=0;i<3;i++){
+			para (j=0;j<4;j++){
+				escreva ("Os valores são: ",matriz[ i ][ j ]);
+                       }
+                }
+    }
+</pre>
+<a href="#topo" style="color: #f8fafc;">Voltar ao topo</a></br>
+<a href="#meio" style="color: #f8fafc;">Voltar ao meio</a>
+<a id="Fim"></a>
+</body>
+</html>

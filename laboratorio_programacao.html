@@ -1,0 +1,811 @@
+﻿<!DOCTYPE HTML>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8" />
+<title>Projeto Integrador I - Semestre</title>
+<link rel="stylesheet" href="_css/estilos.css">
+<!--<link rel="stylesheet" type="text/css"
+href="styles.css" />  -->
+<style>
+    html {
+		background-image: none !important;
+		background-color: transparent !important;
+		margin: 0;
+		padding: 0;
+	}
+
+	body {
+		background-image: none !important;
+		background-color: transparent !important;
+		min-height: auto;
+		margin: 0;
+		padding: 15px; /* Reduzido e aplicado só no body (ganha 64px de altura livre) */
+		color: var(--cor-texto-principal);
+		font-family: Verdana, sans-serif;
+	}
+	    
+
+    /* Estilo dos links das disciplinas */
+    .lista-disciplinas p {
+      margin-bottom: 10px;
+    }
+
+    .lista-disciplinas a {
+      color: var(--cor-texto-secundario);
+      text-decoration: none;
+      font-size: 14px;
+      transition: color 0.3s;
+    }
+
+    .lista-disciplinas a:hover {
+      color: var(--cor-destaque);
+    }
+
+    .coordenacao {
+      list-style: none;
+      text-align: right;
+      font-size: 13px;
+      color: var(--cor-texto-principal);
+      margin-top: 24px;
+      margin-bottom: 24px;
+    }
+
+    .rodape-interno {
+      text-align: left;
+      font-size: 12px;
+      color: var(--cor-destaque);
+    }
+
+    .rodape-interno a {
+      color: var(--cor-destaque);
+      text-decoration: none;
+    }
+  </style>
+
+</head>
+<body>
+	
+<a id="topo"></a></br>
+<a href="#meio" style="color: #f8fafc; font-size: 11px">Ir ao meio</a></br>
+<a href="#Fim" style="color: #f8fafc; font-size: 11px">Ir ao Fim</a>
+<h1 style="font-family:arial;color:#f8fafc" align="center">Laboratório de Programação</h1>
+</br>
+<pre style="font-family:verdana;font-size:12px;" align="left">
+<b>ESTRUTURAS SEQUENCIAIS NA LINGUAGEM JAVA:</b>
+	
+1) Faça um programa que receba duas notas, calcule a média de um aluno:
+	
+		import javax.swing.JOptionPane;
+		public class media {
+			public static void main(String args[ ]) {
+		
+				int n1,n2;
+				float media;
+		
+				n1 = Integer.parseInt(JOptionPane.showInputDialog("Digite a primeira nota: "));
+				n2 = Integer.parseInt(JOptionPane.showInputDialog("Digite a segunda nota: "));
+				media = (n1 + n2) / 2;
+				
+				JOptionPane.showMessageDialog(null,"A medias do aluno é: "+ media);
+			}
+		} 
+	 
+2) Faça um programa que receba do usuário três notas de um aluno. Calcule e mostre a MP dessas 
+   notas, considerando os pesos 2,3 e 5:
+		
+		import javax.swing.JOptionPane;
+		public class mp {
+			public static void main(String args[ ]) {
+		
+				int n1,n2,n3;
+				float mp;
+		
+				n1 = Integer.parseInt(JOptionPane.showInputDialog("Digite a primeira nota: "));
+				n2 = Integer.parseInt(JOptionPane.showInputDialog("Digite a segunda nota: "));
+				n3 = Integer.parseInt(JOptionPane.showInputDialog("Digite a segunda nota: "));
+				mp = (n1 * 2 + n2 * 3 + n3 * 5) / (2+3+5);
+				
+				JOptionPane.showMessageDialog(null,"A medias do aluno é: "+ mp);
+			}
+		}
+		 
+3) Sabe-se que para iluminar de maneira correta os cômodos de uma sala, para cada m/2 deve-se 
+   usar 18w de potência. Faça um programa que receba as duas dimensões de um cômodo(metros)
+   calcule e mostre a sua área (em m/2) e a potência de iluminação a ser utilizada.
+			
+		import javax.swing.JOptionPane;
+		public class mp {
+			public static void main(String args[ ]) {
+		
+				float mquad,pot,dim_1,dim_2,area;
+		
+				dim_1 = Float.parseFloat(JOptionPane.showInputDialog("Digite a primeira dimensão: "));
+				dim_2 = Float.parseFloat(JOptionPane.showInputDialog("Digite a segunda dimensão: "));
+				n3 = Integer.parseInt(JOptionPane.showInputDialog("Digite a segunda nota: "));
+				area = dim_1 * dim_2;
+				pot = area * 18;
+				
+				JOptionPane.showMessageDialog(null,"A area do cômodo: "+ area +"Potência iluminação:
+																	  "+ pot);
+			}
+		}
+		 
+4) Faça um programa que receba 2 números, calcule e mostre a subtração do primeiro pelo segundo:
+	
+	import javax.swing.JOptionPane;
+	public class subtracao {
+		public static void main(String args[ ]) {
+		
+				int n1,n2,sub;
+						
+				n1 = Integer.parseInt(JOptionPane.showInputDialog("Digite o primeiro número: "));
+				n2 = Integer.parseInt(JOptionPane.showInputDialog("Digite o segundo número: "));
+				sub = n1 - n2;
+				
+				JOptionPane.showMessageDialog(null,"O resultado da multiplicação é: "+ sub);
+		}
+	 }
+
+5) O custo ao consumidor de um carro novo é a soma do preço de fábric com o percentual de lucro do 
+   distribuidor e dos impostos aplicados ao preço de fábrica. Faça um programa que receba o preço
+   de fábrica de um veículo, o percentual de lucro do distribuidor e o percentual de impostos, 
+   calcule e mostre:
+		
+		a) O valor correspondente ao lucro do distribuidor.
+		b) O valor correspondente aos impostos.
+		c) O preço final do veículo.
+		
+		import java.util.Scanner;
+		public class PrecoCarro {
+			public static void main(String args[ ]) {
+				Scanner entrada = new Scanner(System.in);
+					float p_fab,perc_d,perc_i,vlr_d,vlr_i,p_final;
+					
+					System.out.println ("Insira o valor do preço de fábrica: ");
+					p_fab = entrada.nextFloat();
+					System.out.println ("Insira o percentual do distribuidor: ");
+					perc_d = entrada.nextFloat();
+					System.out.println ("Insira o percentual do imposto: ");
+					perc_i = entrada.nextFloat();
+					
+					vlr_d = p_fab * perc_d / 100;
+					vlr_i = p_fab * perc_i / 100;
+					p_final = p_fab + vlr_d + vlr_i;
+					
+					System.out.println ("O valor do distribuidor: "+ vlr_d);
+					System.out.println ("O valor dos impostos: "+ vlr_i);
+					System.out.println ("O preço final: "+ p_final);
+			}
+		 }
+
+<b>ESTRUTURAS CONDICIONAIS NA LINGUAGEM JAVA:</b>
+	
+1) Faça um programa que receba o salário de um funcionário e, usando a tabela seguir, calcule e 
+   mostre o valor do aumento e o noso salário:
+					
+					<b>Salário</b>					<b>Perc. aumento</b>
+					até 300,00					15%
+					300 a 600					10%
+					600 a 900					5%
+					acima de 900,00				0
+					
+		import java.util.Scanner;
+		public class PrecoCarro {
+			public static void main(String args[ ]) {
+				Scanner entrada = new Scanner(System.in);
+					float sal,novo_sal,aumento;
+					
+					System.out.println ("Digite o valor do salário: ");
+					sal = entrada.nextFloat();
+					if (sal <= 300) {
+						novo_sal = sal *15 /100;
+						aumento = novo_sal + sal;
+						System.out.println("O valor do aumento:"+aumento+" Ovalor do salário:"
+						                                          + novo_sal);
+					}else {
+						if (sal > 300 && sal <= 600) {
+							novo_sal = sal *10 / 100;
+							aumento = novo_sal + sal;
+							System.out.println("O valor do aumento:"+aumento+"O valor do salário:"
+							                                          + novo_sal);
+						}else {
+							if (sal > 600 && sal <= 900) {
+								novo_sal = sal *5 / 100;
+								aumento + novo_sal + sal;
+								System.out.println("O valor do aumento:"+aumento+"O valor do 
+								salário:"+ novo_sal);
+							}else {
+								System.out.println ("Não tem direito a aumento");
+							}
+						}
+					}
+			}
+		}
+		
+2) Faça um programa que receba o preço de um produto. Calcule e mostre de acordo com a tabela a 
+   seguir o novo preço e a classificação:
+
+						 <b>Percentual de Aumento (tabela)</b>
+					   preço					   Percentual
+					   até 50,00					5%
+					   entre 50 e 100,00			10%
+					   acima de 100,00			15%
+						
+						      <b>C L A S S I F I C A Ç Õ E S</b>
+					<b>Novo Preço</b>				<b>Classificação</b>
+						até 80,00				Barato
+				entre 80 e 120,00(inclusive		Normal
+				ente 120 e 200,00(inclusive)		Caro
+					maior que 200,00			Muito Caro 
+					
+		import java.util.Scanner;
+		public class PrecoProduto {
+			public static void main(String args[ ]) {
+				Scanner entrada = new Scanner(System.in);
+					float preco,npreco;
+					
+					System.out.println ("Digite o preço do produto: ");
+					preco = entrada.nextFloat();
+					if (preco <= 50) {
+						npreco = preco *0.05 + preco;
+					}else {
+						if (preco > 50 && preco <= 100) {
+							npreco = preco * 0.10 + preco;
+						}else {
+							if (preco > 100) {
+								npreco = preco * 0.15 + preco;
+							}
+						}
+					if (npreco <= 80) {
+						System.out.println("Produto barato: "+ npreco);
+					}else{
+						if (npreco > 80 && npreco <= 120) {
+							System.out.println("Produto normal: "+ npreco);
+						}else {
+							if (npreco > 120 && npreco <= 200) {
+								System.out.println("Produto caro: "+ npreco);
+							}else {
+								System.out.println("Produto muito caro: " +npreco);
+							}
+						}
+					}
+			}
+		}
+						
+3) Uma agência possui dois tipos de investimentos.faça um programa que receba o tipo de 
+   investimento, calcule e mostre o valor corrigido de acordo com o tipo de investimento:
+		
+		import javax.swing.JOptionPane;
+		public class Investimento {
+			public static void main (String args [ ]) {
+				int tipo
+				float valor,vcor;     //vcor=valor corrigido
+			
+				JOptionPane.showMessageDialog(null,"\nPoupança = 3%"+"\nFundo Renda Fixa = 4%")
+				tipo = Integer.parseInt(JOptionPane.showInputDialog("\nDigite o tipo de 
+				  investimento:\n1 -Poupança \n2 - Fundo de Renda Fixa"));
+				if (tipo != 1 && tipo != 2) {
+					JOptionPane.showMessageDialog(null,"Tipo Inválido!");
+				}else {
+					valor=Integer.parseInt(JOptionPane.showInputDialog("Digite valor investimento:"));
+					if (valor <= 0) {
+						JOptionPane.showMessageDialog(null,"Valor Inválido!Programa será encerrado.");
+					}else {
+						if (tipo ==1) {
+							vcor = valor + valor*3/100;
+							JOptionPane.showMessageDialog(null,"Poupança. Valor corrigido: "+ vcor);
+						}else {
+							vcor = valor + valor*4/100;
+							JOptionPane.showMessageDialog(null,"Fundo de Renda Fixa. Valor Corrigido:"
+							                                    + vcor);
+						}	
+					}
+				}
+			}
+		}
+	}	
+
+4) Faça um programa que receba dois números inteiros positivos e mostre o maior.
+		
+		import java.util.Scanner;
+		public class maior {
+			public static void main(String args[ ]) {
+				Scanner entrada = new Scanner(System.in);
+				int n1,n2;
+			
+				System.out.println ("Digite o primeiro número: ");
+				n1 = entrada.nextInt( );
+				System.out.println ("Digite o segundo número: ");
+				n2 = entrada.nextInt( );
+				if (n1 > n2) {
+					System.out.println ("O maior número é: "+ n1);
+			    }
+				if (n2 > n1) {
+					System.out.println ("O maior número é: "+ n2);
+			    }
+				if (n1 == n2) {
+					System.out.println ("Os números são iguais");
+			    }
+		    }	
+		}	
+			
+5) Faça um programa que receba três números e mostre-os em ordem crescente. Suponha que o usuário
+   digitará três números diferentes.
+	
+		import java.util.Scanner;
+		public class Crescente {
+			public static void main(String args [ ]) {
+				Scanner entrada = new Scanner(System.in);
+				float n1,n2,n3;
+				
+				System.out.println ("Digite o primeiro número:");
+				n1 = entrada.nextFloat( );
+				System.out.println ("Digite o segundo número:");
+				n2 = entrada.nextFloat( );
+				System.out.println ("Digite o terceiro número:");
+				n3 = entrada.nextFloat( );
+				if (n1 < n2 && n1 < n3) {
+					if (n2 < n3) {
+						System.out.println ("A ordem crescente é: "+ n1 +" - "+ n2 +" - "+ n3);
+					}else {
+						System.out.println ("A ordem crescente é: "+ n1 +" - "+ n3 +" - "+ n2);
+					}
+				}
+				if (n2 < n1 && n2 < n3) {
+					if (n1 < n3) {
+						System.out.println ("A ordem crescente é: "+ n2 +" - "+ n1+ " - "+ n3);
+					}else {
+						System.out.println ("A ordem crescente é: "+ n2 +" - "+ n3 +" - "+ n1);
+					}
+				}
+				if (n3 < n1 && n3 < n2) {
+					if (n1 < n2) {
+						System.out.println ("A ordem crescente é: "+ n3 +" - "+ n1 +" - "+ n2);
+					}else {
+						System.out.println ("A ordem crescente é: "+ n3 +" - "+ n2 +" - "+ n1);
+					}
+				}
+			}
+		}
+<a href="#topo" ></a></br><a id="meio"></a></br>
+<a href="#topo" style="color: #f8fafc; font-size: 11px">Voltar ao topo</a></br><a id="meio"></a></br>
+<a href="#Fim" style="color: #f8fafc; font-size: 11px">Ir ao Fim</a>
+</br>				
+<b>ESTRUTURAS DE REPETIÇÃO NA LINGUAGEM JAVA</b>
+
+1) Faça um programa que imprima todos os números inteiros de 1 a 50.
+	
+		public  class numeros {
+		public static void main(String args [ ]) {
+				int cont;
+			
+				for(cont=1;cont<=50;cont++) {
+					System.out.println ("Os números são: "+cont);
+				}
+			}
+		}
+	
+2) Faça um programa que leia os limites inferior  e superior de um intervalo e imprima todos os 
+   números pares no intervalo aberto e seu somatório. Suponha que os dados digitados são para
+   um intervalo crescente, ou seja, o primeiro é menor que o segundo.
+		
+		import javax.swing.JOptionPane;
+		public class Limite {
+			public static void main(String args [ ]) {
+				int li,ls,cont,soma;
+				
+				do {
+					ls = Integer.parseInt(JOptionPane.showInputDialog("Digite o limite superior:"));
+					li = Integer.parseInt(JOptionPane.showInputDialog("Digite o limite inferior:"));
+					if (ls < li) {
+						JOptionPane.showMessageDialog(null,"Limite inválido.Digite limite superior
+                                     						maior que "+ li);
+					}
+				}while (ls < li);
+				soma = 0;
+				for (cont=li+1;cont < li;cont++) {
+					if (cont%2==0) {
+						JOptionPane.showMessageDialog(null,""+ cont);
+						soma = soma+cont;
+					}
+				}
+				JOptionPane.showMessageDialog(null,"A soma dos números pares de "+ li +" até"+ ls +" é"
+				                                                                 + soma);
+			}
+		}
+		
+3) Faça um programa que determine se um número é primo ou não.
+		
+		import java.util.Scanner;
+		public class Primo {
+			public static void main(String args[ ]) {
+				Scanner input = new Scanner(system.in);
+				int num, cont=0,i=2;
+				
+				System.out.println ("Digite um número: ");
+				num = input.nextInt( );
+				while (i < num) {
+					if (num % i==0) {
+						cont = cont+1;
+						i = i+1;
+						i++;
+					}
+				}
+				if (cont > 0) {
+					System.outprintln ("O número "+ num +" não é primo");
+				}else {
+					System.out.println("O número "+ num +" é primo");
+				}
+			}
+		}
+		
+4) Faça um programa que leia m conjunto indeterminado de idades. Calcule e mostre a média 
+   aritmética entre as idades.
+
+		import java.util.Scanner;
+		public class Idade {
+			public static void main(String args[ ]) {
+				Scanner entrada = new Scanner (System.in);
+				int idade, soma=0,cont=0;
+				float media;
+				
+				do {
+					do{
+						System.out.println ("Digite a idade ou -1 para encerrar");
+						idade = entrada.nextInt( );
+						if (idade == -1) {
+							System.out.println ("O programa será encerrado");
+						}else {
+							if(idade <0 ou idade >120) {
+								System.out.println ("Idade inválida");
+							}
+						}
+					}while (idade < -1 ou idade > 120) {
+					if (idade (!= -1) {
+						soma = soma+idade;
+						cont++;
+					}
+				}while (idade != -1) { // condição falsa para encerrar o programa
+				if (cont > 0) {
+					media = soma/cont;
+					System.out.println ("A média entre as idades é: "+ media);
+				}
+			}
+		}
+		
+5) Faça um programa que leia um  conjunto de números positivos. Calcule e imprima o maior deles.
+   Adote como flag o número 0.
+		
+		import java.util.Scanner;
+		public class FlagMaior {
+			public static void main(String args[ ]) {
+				Scanner entrada = new Scanner (System.in);
+				int i,num,maior=0;
+				
+				do{
+					System.out.println ("Digite o "+ i +"º número: ");
+					num = entrada.nextInt( );
+					if (num = = 0) {
+						System.out.println ("Número Inválido!Digite número positivo maior que ZERO");
+					}
+				}while (num = = 0);
+				for (i=1;i<=num;i++) {
+					if (num > maior) {
+						maior = num;
+					}
+					System.out.println ("O maior número é: "+ maior);
+				}
+			}
+		}
+						
+
+<b>VETORES NA LINGUAGEM JAVA</b>
+	
+1) Faça um programa que leia 5 idades. Calcular a soma, a média e quantas idades são maiores 
+   que a média.
+	
+		import java.util.Scanner;
+		public class vetor1 {
+			public static void main(String [ ] args) {
+				Scanner dado = new Scanner(System.in);
+				int idade[  ] = new int [ 5 ];
+				int cont,soma=0,qtd=0;
+				float media;
+		
+				for(cont=0;cont<5; cont=cont+1) {
+					System.out.println ("Digite a ",(cont+1),"ª "idade: ");
+					idade[cont] = dado.nextInt();
+					soma = soma + idade[ cont ];
+				}
+				media = soma/cont;
+				for (cont=0;cont<5;cont=cont+1) {
+					if(idade[ cont ] > media) {
+						qtd = qtd + 1;
+					}
+				}
+				System.out.println ("A quantidade de idades maiores que a média é: ", qtd);
+			}
+		}
+	
+	
+2) Faça um programa que leia 2 vetores de 5 elementos cada um. Calcule e escreva o vetor resultante
+   da soma entre os elementos dos dois vetores:
+	
+		import javax.swing.JOptionPane;
+		public class vetorResultante
+			public static  void main(String [ ] args) {
+			int v1[  ] = new int [ 5 ];
+			int v2[  ] = new int [ 5 ];
+			int v3[  ] = new int [ 5 ],cont;
+
+			for(cont=0;cont<5;cont=cont+1) {
+				v1[ cont ]=Integer.parseInt(JOptionPane.showInputDialog ("Digite o ",(cont+1),"º número
+				                                      do primeiro vetor: "));
+				v2[ cont ]=Integer.parseInt(JOptionPane.showInputDialog ("Digite o ",(cont+1),"º número
+				                                      do segundo vetor: "));
+				v3[ cont ] = v1[ cont ] + v2[ cont ];
+			}
+			for(cont=0;cont<5;cont=cont+1) {
+				JOptioPane.showMessageDialog(null,"v3[",cont,"]: ",v3[ cont ]);
+			}
+		}
+
+	
+3) Faça um programa que leia para 5 pessoas, o nome, a idade e o sexo. Armazene estes dados em três 
+   vetores respectivamente. Calcule e escreva:
+		1 - O percentual de homens;
+		2 - A média das idades das mulheres;
+		3 - O sexo da pessoa mais velha;
+		4 - O nome da pessoa mais nova;
+		5 - Emita um relatório com os dados das cinco pessoas.
+		
+		import java.util.Scanner;
+		public class relDados {
+			public static  void main(String [ ] args) {
+				Scanner dado = new Scanner (System.in);
+				String nome[  ] = new String [ 5 ],nomemenorid;
+				int idade[  ] = new int [ 5 ],cont,qth=0,sm=0,qtm=0,maiorid=0,menorid=0;
+				char sexo[  ] = new char [ 5 ],sexomaiorid;
+				float perch,mediam;
+		
+				for (cont=0:cont<5:cont++) {
+					System.out.println ("Digite o nome",(cont+1),"ª pessoa: ");
+					nome[ cont ] = dado.nextLine( );
+					do {
+						System.out.println ("Digite a idade",(cont+1),"ª pessoa: ");
+						idade[ cont ] = dado.nextInt( );
+					}while(idade[ cont ] < 0 ou idade[cont] > 120);
+					do {
+						System.out.println ("Digite o sexo",(cont+1),"ª pessoa: ");
+						sexo[ cont ] = dado.next().charAt(0);
+					}while (sexo [ cont ] != 'F' e sexo[ cont ] != 'M');
+						if (sexo[ cont ] = = 'M'){
+							qth = qth + 1;
+						} else {
+							sm = sm + idade[ cont ];
+							qtm = qtm + 1;
+						}
+						if (cont = = 0) {
+							maiorid = idade[ cont ];
+							sexomaiorid = sexo[ cont ];
+						} else {
+						if (idade[ cont ] > maiorid) {
+							maiorid = idade[ cont ];
+							sexomaiorid = sexo[ cont ];
+						}
+				
+					if (cont = = 0) {
+						menorid = idade[ cont ];
+						nomemenorid = nome[ cont ];
+					} else {
+						if (idade[ cont ] < menorid) {
+							menorid = idade[ cont ];
+							nomemenorid = nome[ cont ];
+						}
+					}
+				}//fim for
+				perch = qth/5*100;
+				System.out.println ("O percentuial de homens: ",perch);
+				mediam = sm / qtm;
+				System.out.println ("A média das idades das mulheres: ",mediam);
+				System.out.println ("O sexo da pessoa mais velha: ",sexomaiorid);
+				System.out.println ("O nome da pessoa mais nova: ",nomemenorid);
+		
+				System.out.println ("Os dados fornecidos pelo usuário: ");
+				for (cont=0;cont<5;cont++) {
+					System.out.println (nome[ cont ],"-",idade[ cont ],"-",sexo[ cont ]);
+				}
+			}
+		}	
+			  
+				
+4) Faça um programa que leia 10 números inteiros e positivos e armazene em um vetor. Calcule e mostre
+   o maior e o menor número.
+		
+	import java.util.Scanner;
+	public class relDados {
+		public static  void main(String [ ] args) {
+			Scanner dado = new Scanner (System.in);
+			int i,maior=0,menor=9999;
+			int num[  ] = new int [ 10 ];
+		
+			for (i=0;i<10;i++) {
+				System.out.println ("Digite o ",(i+1),"º número:");
+				num[ i ] = dado.nextInt( );
+				if (num[ i ] > maior) {
+					maior = num[ i ];
+				}
+				if (num[i] < menor) {
+					menor = num[ i ];
+				}
+			}
+			for (i=0;i<10;i++) {
+			System.out.println ("O maior número é: ",maior," e o menor número é: ", menor);
+		}
+	}
+	
+	
+5) Faça um programa que leia a idade de 20 pessoas e armazene em um vetor. Calcule e escreva quantas 
+   idades são maiores que 18.
+		
+	import java.util.Scanner;
+	public class relDados {
+		public static  void main(String [ ] args) {
+			Scanner dado = new Scanner (System.in);
+			int idade[  ] = new int [ 20 ],maior18,i;
+			for (i=0;i<20;i++) {
+				System.out.println ("Digite a ",(i+1),"ª idade: ");
+				idade[ i ] = dado.nextInt( );
+				if (idade[ i ] > 18) {
+					maior18 = idade[ i ];
+				}
+			}
+			for (i=0;i<20;i++) {
+				System.out.println ("As idades maiores que 18 são: ", maior18);
+			}
+		}		
+	}
+	
+	
+<b>MATRIZES NA LINGUAGEM JAVA</b>
+	
+	
+1) Faça um programa que leia 9 numeros positivos e armazene em uma matriz (3x3), calcule e mostre
+   o maior deles.
+   
+   import javax.swing.JOptionPane;
+   public class matriz1 {
+		public static void main(String args[ ]){
+			int mat[ ][ ] = new int[ 3 ][ 3 ];
+			int maior=0;
+			for (int l=0;l<3;l++){
+				for (int c=0;c<3;c++){
+					mat[ l ][ c ] = Integer.parseInt(JOptionPane.showInputDialog("Digite valor para matriz"));
+					if(mat[ l ][ c ] > maior){
+						maior = mat[ l ][ c ];
+					}
+				}
+			}
+			JOptionPane.showMessageDialog(null,"O maior é: "+ maior);
+		}
+    }
+ 
+ 
+2) Faça um programa que leia 9 numeros positivos e armazene em uma matriz (4x3), calcule e mostre
+   o menor deles.
+   
+   import javax.swing.JOptionPane;
+   public class matriz2 {
+		public static void main(String args[ ]){
+			int mat[ ][ ] = new int[ 4 ][ 3 ];
+			int menor=9999;
+			for (int l=0;l<4;l++){
+				for (int c=0;c<3;c++){
+					mat[ l ][ c ] = Integer.parseInt(JOptionPane.showInputDialog("Digite valor para matriz"));
+					if(mat[ l ][ c ] < menor){
+						menor = mat[ l ][ c ];
+					}
+				}
+			}
+			JOptionPane.showMessageDialog(null,"O menor é: "+ menor);
+		}
+    } 
+
+
+3) Faça um programa que leia 9 números inteiros positivos e imprima na tela esses números.
+   
+   import javax.swing.JOptionPane;
+	public class matriz3 {
+		public static void main(String args[]){
+			int mat[ ][ ] = new int [ 3 ][ 3 ];
+			for(int i=0;i<3;i++){
+				for(int j=0;j<3;j++){
+					mat[ i ][ j ] = Integer.parseInt(JOptionPane.showInputDialog("Digite valor para matriz"));
+                
+				}
+			}
+			for(int i=0;i<3;i++){
+				for(int j=0;j<3;j++){
+					JOptionPane.showMessageDialog(null,"Os valores são:"+mat[ i ][ j ]);
+				}
+			}
+		}
+	}  
+
+
+4) Faça um algoritmo que leia o salário de 15 funcionários e armazene em uma matriz (3x5),
+   lembrando que não existe salário negativo. Depois calcule e escreva a média salarial e
+   quantos funcionários têm o salário maior que a média salarial.
+  
+   import javax.swing.JOptionPane;
+	public class matriz4 {
+		public static void main(String args[ ]){
+			float mat[ ][ ] = new float[ 3 ][ 5 ];
+			float sal[ ][ ] = new float [ 3 ][ 5 ];
+			float media,soma=0;
+			int qtd = 0;
+			for(int i=0;i<3;i++){
+				for(int j=0;j<5;j++){
+					do{
+						sal[ i ][ j ]=Float.parseFloat(JOptionPane.showInputDialog("Digite o salário"));
+						if(sal[ i ][ j ] <=0){
+							JOptionPane.showMessageDialog(null,"Salário Inválido. Digite Novamente!");
+						}
+					}while(sal[ i ][ j ] <=0);
+					if(sal[ i ][ j ] >0){
+						soma=soma+sal[ i ][ j ];
+					}
+				}
+                        }
+        
+			media = soma/15;
+			for(int i=0;i<3;i++){
+				for(int j=0;j<5;j++){
+					if(sal[ i ][ j ] > media){
+						qtd=qtd+1;
+					}
+				}
+			}
+			for(int i=0;i<3;i++){
+				for(int j=0;j<5;j++){
+					JOptionPane.showMessageDialog(null,"A média é: "+ media +" A quantidade de Salários acima 
+					da média é: "+qtd);
+				}
+			}
+		}
+	}
+
+
+5) Faça um programa que preencha uma matriz (3X4) com números inteiros e positivos.
+
+   import javax.swing.JOptionPane;
+   public class matriz5 {
+		public static void main(String args[ ]){
+        
+			int matriz[ ][ ] = new int [ 3 ][ 4 ];
+			int i,j;
+			for(i=0;i<3;i++){
+				for(j=0;j<4;j++){
+					do{
+						matriz[ i ][ j ] = Integer.parseInt(JOptionPane.showInputDialog("Digite um valor 
+						para a matriz"));
+                   
+						if(matriz[ i ][ j ] <=0){
+							System.out.println("Impossível! Digite número maior que ZERO");
+						}
+					}while (matriz[ i ][ j ] <=0);
+				}
+			}
+			for(i=0;i<3;i++){
+				for(j=0;j<4;j++){
+                                      JOptionPane.showMessageDialog(null,"Os valores são: "+ matriz[ i ][ j ]);
+                               }
+                        }
+               }
+    }
+</pre>
+<a href="#topo" style="color: #f8fafc; font-size: 11px">Voltar ao topo</a></br>
+<a href="#meio" style="color: #f8fafc; font-size: 11px">Voltar ao meio</a>
+<a id="Fim"></a>	
+</body>
+</html>	
