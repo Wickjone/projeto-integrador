@@ -1,0 +1,128 @@
+/* Variáveis com a paleta de cores "Tech Dark" */
+:root {
+  --cor-texto-principal: #f8fafc; /* Branco suave (cansa menos a vista) */
+  --cor-texto-secundario: #cbd5e1; /* Cinza claro para parágrafos */
+  --cor-destaque: #38bdf8;         /* Azul ciano vibrante para links e detalhes */
+  --fundo-vidro: rgba(15, 23, 42, 0.72); /* Azul-marinho bem escuro semi-transparente */
+  --borda-vidro: rgba(255, 255, 255, 0.12); /* Linha sutil para dar acabamento */
+}
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  font-family: 'Segoe UI', system-ui, sans-serif;
+}
+
+body {
+  min-height: 100vh;
+  color: var(--cor-texto-principal);
+  
+  /* Imagem de fundo com camada escura de proteção (55%) */
+  
+  background-image: 
+    linear-gradient(rgba(60, 60, 60, 0.25), rgba(60, 60, 60, 0.25)),
+    url("../img/Tecnologia.jpg");          /* ../img/Tecnologia.jpg */
+  background-size: cover;
+  background-position: center;
+  background-attachment: fixed; /* Mantém o fundo fixo ao rolar */
+  
+  padding: 20px;
+}
+
+/* Responsividade: limita a largura em telas gigantes (como a TV) */
+.layout-container {
+  max-width: 1200px;
+  margin: 0 auto;
+  display: flex;
+  gap: 20px;
+  min-height: calc(100vh - 40px);
+}
+
+/* Classe reutilizável para o efeito de Vidro Fosco */
+.vidro-fosco {
+  background-color: var(--fundo-vidro);
+  backdrop-filter: blur(12px); /* Desfoca a imagem que passa por trás */
+  -webkit-backdrop-filter: blur(12px); /* Garante compatibilidade */
+  border: 1px solid var(--borda-vidro);
+  border-radius: 12px;
+  padding: 24px;
+}
+
+/* Estilização do Menu (<nav>) */
+nav {
+  width: 240px;
+  height: 400px;
+  flex-shrink: 0; /* Impede o menu de esmagar */
+}
+
+nav ul {
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+nav a {
+  display: block;
+  text-decoration: none;
+  color: var(--cor-texto-principal);
+  /* clamp(mínimo, ideal, máximo): ajusta a fonte automaticamente conforme a tela */
+  font-weight: bold; /* Deixa o texto do menu em negrito */
+  font-size: clamp(1rem, 1.2vw, 1.25rem);  
+  padding: 10px 14px;
+  border-radius: 8px;
+  transition: background 0.3s, color 0.3s;
+}
+
+nav a:hover {
+  background-color: rgba(56, 189, 248, 0.15);
+  color: var(--cor-destaque);
+}
+
+/* Área de Conteúdo (<main>) */
+main {
+  
+  flex: 1; /* Ocupa o restante da tela na largura */
+  display: flex; /* Permite que o iframe interno estique na altura */
+  flex-direction: column;
+  padding: 0; /* Opcional: remove o recuo de 24px do vidro-fosco para o iframe encostar nas bordas */
+  overflow: hidden; /* Garante que o iframe respeite os cantos arredondados (border-radius: 12px) */
+}
+
+main iframe {
+  width: 100%;
+  flex: 1; /* Estica para preencher toda a altura do main */
+  border: none;
+  display: block;
+  
+} 
+
+main h1 {
+  font-size: clamp(1.5rem, 2.5vw, 2.2rem);
+  color: var(--cor-destaque);
+  margin-bottom: 16px;
+}
+
+main p {
+  font-size: clamp(1rem, 1.1vw, 1.15rem);
+  line-height: 1.6;
+  color: var(--cor-texto-secundario);  
+}
+
+
+/* Ajuste automático para telas menores (celulares/tablets) */
+@media (max-width: 768px) {
+  .layout-container {
+    flex-direction: column;
+  }
+  nav {
+    width: 100%;
+  }
+}
+/* Classe para páginas carregadas dentro do iframe */
+body.pagina-interna {
+  background: transparent;
+  min-height: auto;
+  padding: 24px;
+}
